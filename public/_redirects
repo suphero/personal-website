@@ -1,0 +1,3 @@
+# English is served without a prefix; keep old /en links working.
+/en / 301
+/en/* /:splat 301

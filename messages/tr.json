@@ -6,7 +6,7 @@
   "header": {
     "home": "Ana Sayfa",
     "experience": "Deneyim",
-    "projects": "Projeler",
+    "projects": "Uygulamalar",
     "media": "Medya",
     "awards": "Ödüller",
     "toggleTheme": "Tema değiştir",
@@ -22,51 +22,27 @@
     }
   },
   "hero": {
-    "greeting": "Merhaba, ben",
+    "eyebrow": "Ozan'da Backend Takım Lideri",
     "name": "Harun Sokullu",
-    "role": "Backend Takım Lideri -",
-    "company": "Ozan Elektronik Para",
-    "description": "<strong>Kurumsal Yazılım</strong>, fintech sistemleri ve <strong>Açık Kaynak</strong> araçları geliştiriyorum. Kodlayarak hayatımı kolaylaştırmayı seviyorum.",
-    "experience": "Deneyim",
-    "viewProjects": "Projeleri Gör",
     "downloadCV": "CV İndir",
-    "skills": {
-      "enterprise": "Kurumsal Yazılım",
-      "openSource": "Açık Kaynak",
-      "problemSolving": "Problem Çözme",
-      "backend": "Backend Geliştirme"
-    }
-  },
-  "about": {
-    "title": "Hakkımda",
-    "intro": "Merhaba! Ben <strong>Harun</strong>, <link>Ozan Elektronik Para</link>'da <strong>Backend Takım Lideri</strong>yim. <strong>Kurumsal Yazılım ve Açık Kaynak</strong> odaklı çalışıyorum. <ituLink>İstanbul Teknik Üniversitesi</ituLink>'nden <strong>Telekomünikasyon Mühendisliği</strong> lisans derecesi aldım.",
-    "experience": "Kodlayarak hayatımı kolaylaştırmayı seviyorum. Yıllar içinde filo yönetim sistemlerinden bankacılık uygulamalarına kadar çeşitli kurumsal uygulamalar ve birçok açık kaynak proje üzerinde çalıştım.",
-    "hobbies": "Ayrıca oyun oynamayı, dizi izlemeyi ve yeni teknolojileri araştırmayı seviyorum. Kendimi hayatın <em>beta test kullanıcısı</em> olarak tanımlamayı seviyorum."
-  },
-  "contact": {
-    "title": "İletişime Geçin",
-    "description": "İş birliği yapmak ister misiniz veya bir sorunuz mu var? Bana ulaşmaktan çekinmeyin!"
-  },
-  "featuredProjects": {
-    "title": "Öne Çıkan Projeler",
-    "subtitle": "Dikkat çeken çalışmalarımdan bazıları",
-    "viewAll": "Tüm projeleri gör →",
-    "viewProject": "Projeyi Gör"
+    "lede": "Fintech alanında backend ekiplerine liderlik eden, web ve mobilde kullanılan bağımsız yazılım ürünleri üzerinde çalışan bir yazılım mühendisi.",
+    "badgeTitle": "IEEE Senior Member",
+    "badgeSub": "Fellow · Hackathon Raptors, SCRS"
   },
   "footer": {
-    "copyright": "© {year} Harun Sokullu. Tüm hakları saklıdır."
+    "copyright": "© {year} Harun Sokullu"
   },
   "experiencePage": {
     "title": "Deneyim",
-    "description": "Yazılım geliştirmedeki profesyonel yolculuğum",
+    "description": "Fintech, bankacılık ve kurumsal yazılımda backend mimarisi ve ekip liderliği.",
     "present": "Devam Ediyor",
     "current": "Güncel",
-    "downloadCV": "CV İndir"
+    "downloadCV": "CV'nin tamamını indir",
+    "kicker": "Kariyer"
   },
   "projectsPage": {
-    "title": "Tüm Projeler",
-    "description": "Kurumsal uygulamalardan açık kaynak araçlara kadar yıllar içinde üzerinde çalıştığım {count} projenin koleksiyonu.",
-    "featured": "Öne Çıkan",
+    "title": "Uygulamalar ve projeler",
+    "description": "Önce yayındaki ürünler, ardından küçük araçlar ve yan projeler. Bir kısmı tek başıma, bir kısmı ekiple geliştirildi.",
     "linkWebsite": "Web Sitesi",
     "linkIos": "App Store",
     "linkAndroid": "Play Store",
@@ -74,15 +50,21 @@
     "linkShopify": "Shopify",
     "linkTelegram": "Telegram",
     "linkChrome": "Chrome Eklentisi",
-    "activeProjects": "Aktif Projeler",
-    "archivedProjects": "Arşivlenmiş Projeler",
-    "showArchived": "Arşivlenmiş Projeleri Göster ({count})",
-    "hideArchived": "Arşivlenmiş Projeleri Gizle"
+    "kicker": "Ürünler",
+    "privateBeta": "Kapalı beta",
+    "beta": "Beta",
+    "toolsTitle": "Araçlar ve yan projeler",
+    "activeCount": "{count} aktif",
+    "archivedTitle": "Arşivlenmiş projeler",
+    "archivedDescription": "{count} eski araç, bot ve kütüphane",
+    "platformWeb": "Web",
+    "platformMobile": "iOS · Android"
   },
   "mediaPage": {
     "title": "Medya",
-    "description": "Çalışmalarım ve projelerimle ilgili basında çıkan haberler.",
-    "appearedIn": "Çıktığı yerler:"
+    "description": "Bankacılık yazılımları, ödeme sistemleri ve yapay zekâ üzerine görüşlerimin yer aldığı haberler.",
+    "appearedIn": "Yayınlandığı yerler",
+    "kicker": "Basın"
   },
   "media": {
     "stories": {
@@ -101,11 +83,12 @@
     "title": "Ödüller",
     "description": "Fellowship'ler, profesyonel üyelikler ve jüri üyelikleri.",
     "present": "Devam Ediyor",
-    "viewCertificate": "Sertifikayı Gör",
+    "viewCertificate": "Sertifika",
     "sections": {
-      "fellowship": "Fellowship & Üyelikler",
-      "jury": "Jüri & Hakemlik"
-    }
+      "fellowship": "Fellowship ve üyelikler",
+      "jury": "Jüri ve hakemlik"
+    },
+    "kicker": "Takdir"
   },
   "awards": {
     "honors": {
@@ -233,43 +216,53 @@
   "projects": {
     "mxtrue": {
       "title": "MX True",
-      "description": "Mesaj göndermeden doğrudan alıcı posta sunucusuna sorarak bir adresin geçerli, geçersiz, catch-all ya da belirsiz olduğunu söyleyen e-posta doğrulama API'si. CSV veya JSON ile toplu liste, bitince webhook bildirimi; belirsiz sonuçlar ücretlendirilmez. Kapalı beta aşamasında."
+      "description": "Mesaj göndermeden doğrudan alıcı posta sunucusuna sorarak bir adresin geçerli, geçersiz, catch-all ya da belirsiz olduğunu söyleyen e-posta doğrulama API'si. CSV veya JSON ile toplu liste, bitince webhook bildirimi; belirsiz sonuçlar ücretlendirilmez. Kapalı beta aşamasında.",
+      "short": "E-posta doğrulama API'si"
     },
     "qrwait": {
       "title": "QR Wait",
-      "description": "Uygulama gerektirmeyen sanal sıra sistemi: ziyaretçi değişen QR kodu okutur, sırasını canlı takip eder ve sırası gelince telefonu titrer. Konum kontrolü ve süreli kodlarla adil; Cloudflare Workers üzerinde, 16 dilde."
+      "description": "Uygulama gerektirmeyen sanal sıra sistemi: ziyaretçi değişen QR kodu okutur, sırasını canlı takip eder ve sırası gelince telefonu titrer. Konum kontrolü ve süreli kodlarla adil; Cloudflare Workers üzerinde, 16 dilde.",
+      "short": "Sanal sıra sistemi"
     },
     "tramerli": {
       "title": "Tramerli",
-      "description": "Tramer kaydını girip resmî kasko değerinden düşülmüş güncel piyasa değerini saniyeler içinde gösteren ücretsiz araç değerleme aracı."
+      "description": "Tramer kaydını girip resmî kasko değerinden düşülmüş güncel piyasa değerini saniyeler içinde gösteren ücretsiz araç değerleme aracı.",
+      "short": "Resmî sigorta verisiyle araç değerleme"
     },
     "silencecut": {
       "title": "Silence Cut",
-      "description": "YouTube videolarındaki sessiz kısımları algılayıp otomatik olarak atlayan tarayıcı eklentisi. Ayarlanabilir hassasiyetle sessiz bölümleri atlayarak zaman kazanın."
+      "description": "YouTube videolarındaki sessiz kısımları algılayıp otomatik olarak atlayan tarayıcı eklentisi. Ayarlanabilir hassasiyetle sessiz bölümleri atlayarak zaman kazanın.",
+      "short": "YouTube videolarındaki sessiz kısımları atlar"
     },
     "swipd": {
       "title": "Swipd",
-      "description": "Kaydırarak alışveriş yapabileceğin bir platform. Ürünleri keşfet, favorilerine ekle ve fırsatları kaçırma."
+      "description": "Kaydırarak alışveriş yapabileceğin bir platform. Ürünleri keşfet, favorilerine ekle ve fırsatları kaçırma.",
+      "short": "Kaydırarak alışveriş"
     },
     "wayout": {
       "title": "WayOut",
-      "description": "Sonsuz kaydırmadan kurtulun. WayOut, ekran bağımlılığından kaçış yolunuz."
+      "description": "Sonsuz kaydırmadan kurtulun. WayOut, ekran bağımlılığından kaçış yolunuz.",
+      "short": "Yürü, uygulamaların açılsın"
     },
     "balano": {
       "title": "Balano",
-      "description": "Kişisel finans için bakiye yönetimi mobil uygulaması"
+      "description": "Kişisel finans için bakiye yönetimi mobil uygulaması",
+      "short": "Kişisel finans bakiye takibi"
     },
     "dinkardesim": {
       "title": "Din Kardeşim",
-      "description": "Günlük İslami ibadetler, Kuran ve dini içerik için mobil uygulama"
+      "description": "Günlük İslami ibadetler, Kuran ve dini içerik için mobil uygulama",
+      "short": "Günlük dualar, Kur'an ve dinî içerik"
     },
     "focusblocker": {
       "title": "Focus Blocker",
-      "description": "Dikkat dağıtıcı web sitelerini engelleyip verimliliği artıran tarayıcı eklentisi"
+      "description": "Dikkat dağıtıcı web sitelerini engelleyip verimliliği artıran tarayıcı eklentisi",
+      "short": "Dikkat dağıtan siteleri engeller"
     },
     "fixit": {
       "title": "FixIt",
-      "description": "Perakende işletmeler için yapay zeka destekli talep tahmin uygulaması"
+      "description": "Perakende işletmeler için yapay zeka destekli talep tahmin uygulaması",
+      "short": "Perakende için yapay zekâ ile talep tahmini"
     },
     "trafficdetective": {
       "title": "Traffic Detective",
@@ -293,7 +286,8 @@
     },
     "messaginebot": {
       "title": "Messagine Bot",
-      "description": "Dünya genelinde anonim mesajlaşma sağlayan Telegram botu"
+      "description": "Dünya genelinde anonim mesajlaşma sağlayan Telegram botu",
+      "short": "Anonim mesajlaşma Telegram botu"
     },
     "coronastats": {
       "title": "Corona Stats",
@@ -305,11 +299,13 @@
     },
     "cvgenerator": {
       "title": "Curriculum Vitae",
-      "description": "LaTeX ile oluşturulmuş, GitHub Actions ile sürekli dağıtılan kişisel CV'm"
+      "description": "LaTeX ile oluşturulmuş, GitHub Actions ile sürekli dağıtılan kişisel CV'm",
+      "short": "GitHub Actions ile yayınlanan LaTeX CV"
     },
     "personalwebsite": {
       "title": "Kişisel Web Sitesi",
-      "description": "Next.js ve TypeScript ile oluşturulmuş bu portfolyo web sitesi"
+      "description": "Next.js ve TypeScript ile oluşturulmuş bu portfolyo web sitesi",
+      "short": "Bu site, Next.js ve TypeScript"
     },
     "deploymentscript": {
       "title": "Deployment Script Generator",
@@ -350,6 +346,37 @@
     "weglotapi": {
       "title": "Weglot API Integration",
       "description": "Weglot çeviri servisi için API sarmalayıcı"
+    }
+  },
+  "home": {
+    "apps": {
+      "kicker": "Ürünler",
+      "title": "Uygulamalar",
+      "description": "Bir kısmını tek başıma, bir kısmını ekiple geliştirdiğim bağımsız ürünler.",
+      "link": "Tüm projeler"
+    },
+    "career": {
+      "kicker": "Kariyer",
+      "title": "Deneyim",
+      "description": "Fintech ve bankacılıkta backend mimarisi ve ekip liderliği.",
+      "link": "Tüm deneyim",
+      "present": "Günümüz"
+    }
+  },
+  "education": {
+    "school": "İstanbul Teknik Üniversitesi",
+    "degree": "Telekomünikasyon Mühendisliği, Lisans",
+    "title": "Eğitim"
+  },
+  "companies": {
+    "ozan": {
+      "sector": "Fintech"
+    },
+    "akbank": {
+      "sector": "Bankacılık"
+    },
+    "dogus": {
+      "sector": "Kurumsal yazılım"
     }
   }
 }

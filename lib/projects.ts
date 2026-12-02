@@ -7,6 +7,8 @@ export type ProjectLink = {
 
 export type ProjectEntry = {
   key: string;
+  /** Path under /public, e.g. "/logos/swipd.jpg". Falls back to a generic glyph. */
+  icon?: string;
   tags: string[];
   featured?: boolean;
   archived?: boolean;
@@ -16,24 +18,27 @@ export type ProjectEntry = {
 export const projects: ProjectEntry[] = [
   {
     key: "mxtrue",
+    icon: "/logos/mxtrue.png",
     tags: ["api", "email", "web"],
     featured: true,
     links: [{ type: "website", url: "https://mxtrue.com" }],
   },
   {
     key: "qrwait",
+    icon: "/logos/qrwait.png",
     tags: ["web", "queue", "productivity"],
     featured: true,
     links: [{ type: "website", url: "https://qrwait.app" }],
   },
   {
     key: "tramerli",
+    icon: "/logos/tramerli.png",
     tags: ["web", "automotive", "finance"],
-    featured: true,
     links: [{ type: "website", url: "https://tramerli.com" }],
   },
   {
     key: "silencecut",
+    icon: "/logos/silencecut.jpg",
     tags: ["extension", "youtube", "productivity"],
     links: [
       {
@@ -45,6 +50,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "swipd",
+    icon: "/logos/swipd.jpg",
     tags: ["mobile", "shopping", "affiliate"],
     featured: true,
     links: [
@@ -59,6 +65,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "wayout",
+    icon: "/logos/wayout.jpg",
     tags: ["mobile", "productivity", "wellness"],
     featured: true,
     links: [
@@ -72,6 +79,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "balano",
+    icon: "/logos/balano.jpg",
     tags: ["mobile", "finance", "productivity"],
     links: [
       { type: "ios", url: "https://apps.apple.com/app/id6755980039" },
@@ -84,6 +92,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "dinkardesim",
+    icon: "/logos/dinkardesim.jpg",
     tags: ["mobile", "religion", "productivity"],
     links: [
       { type: "ios", url: "https://apps.apple.com/app/id6755084769" },
@@ -96,6 +105,7 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "focusblocker",
+    icon: "/logos/focusblocker.jpg",
     tags: ["extension", "tool", "productivity"],
     links: [
       {
@@ -107,8 +117,8 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "fixit",
+    icon: "/logos/fixit.png",
     tags: ["web", "ai", "analytics"],
-    featured: true,
     links: [
       { type: "shopify", url: "https://apps.shopify.com/smart-forecast" },
       { type: "github", url: "https://github.com/suphero/fixit" },
@@ -153,8 +163,8 @@ export const projects: ProjectEntry[] = [
   },
   {
     key: "messaginebot",
+    icon: "/logos/messaginebot.jpg",
     tags: ["bot", "automation", "messaging"],
-    featured: true,
     links: [
       { type: "telegram", url: "https://t.me/MessagineBot" },
       { type: "github", url: "https://github.com/messagine" },

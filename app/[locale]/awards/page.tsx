@@ -1,101 +1,106 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ExternalLink, FileText } from "lucide-react";
+import { BookOpen, FileText } from "lucide-react";
+import Container from "@/components/Container";
+import LogoTile from "@/components/LogoTile";
+import PageHeader from "@/components/PageHeader";
 import { formatMonthYear, dateSortKey } from "@/lib/date";
 import { type Honor, honors } from "@/lib/awards";
 import { certificateFiles } from "@/lib/certificates";
 
-function HonorCard({
-  honor,
-  t,
-}: {
-  honor: Honor;
-  t: ReturnType<typeof useTranslations>;
-}) {
-  const certificateFile = certificateFiles[honor.key];
+type T = ReturnType<typeof useTranslations>;
+
+function Organization({ honor }: { honor: Honor }) {
+  return honor.organizationUrl ? (
+    <a href={honor.organizationUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+      {honor.organization}
+    </a>
+  ) : (
+    <>{honor.organization}</>
+  );
+}
+
+function CertificateLink({ honor, t }: { honor: Honor; t: T }) {
+  const file = certificateFiles[honor.key];
+  if (!file) return null;
   return (
-    <div className="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow">
-      <div className="text-sm text-primary font-medium mb-2">
-        {formatMonthYear(honor.date, t)}
-        {honor.current && ` – ${t("awardsPage.present")}`}
-      </div>
-      <h3 className="text-xl font-bold mb-1 text-foreground">
-        {t(`awards.honors.${honor.key}.title`)}
-      </h3>
-      {honor.organizationUrl ? (
-        <a
-          href={honor.organizationUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-muted-foreground hover:text-primary font-medium mb-3"
-        >
-          {honor.organization}
-          <ExternalLink className="w-3.5 h-3.5" />
-        </a>
-      ) : (
-        <div className="text-muted-foreground font-medium mb-3">
-          {honor.organization}
-        </div>
-      )}
-      <p className="text-muted-foreground text-sm mt-2">
-        {t(`awards.honors.${honor.key}.description`)}
-      </p>
-      {certificateFile && (
-        <a
-          href={`/certificates/${certificateFile}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 mt-4 text-sm px-3 py-1.5 rounded-full border border-border bg-secondary text-secondary-foreground hover:text-primary hover:border-primary transition-colors"
-        >
-          <FileText className="w-3.5 h-3.5" />
-          {t("awardsPage.viewCertificate")}
-        </a>
-      )}
-    </div>
+    <a
+      href={`/certificates/${file}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
+    >
+      <FileText className="size-3.5" aria-hidden />
+      {t("awardsPage.viewCertificate")}
+    </a>
   );
 }
 
 export default function AwardsPage() {
   const t = useTranslations();
   const byDateDesc = (a: Honor, b: Honor) => dateSortKey(b.date) - dateSortKey(a.date);
-  const fellowships = honors
-    .filter((h) => h.section === "fellowship")
-    .sort(byDateDesc);
+  const fellowships = honors.filter((h) => h.section === "fellowship").sort(byDateDesc);
   const juries = honors.filter((h) => h.section === "jury").sort(byDateDesc);
+  const when = (h: Honor) =>
+    `${formatMonthYear(h.date, t)}${h.current ? ` – ${t("awardsPage.present")}` : ""}`;
 
   return (
-    <div className="container mx-auto px-4 py-16 max-w-4xl">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">
-          {t("awardsPage.title")}
-        </h1>
-        <p className="text-muted-foreground text-lg">
-          {t("awardsPage.description")}
-        </p>
-      </div>
+    <Container className="pb-24">
+      <PageHeader
+        kicker={t("awardsPage.kicker")}
+        title={t("awardsPage.title")}
+        description={t("awardsPage.description")}
+      />
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold mb-6 text-foreground">
+      <section id="fellowships" className="flex flex-col gap-5">
+        <h2 className="text-[28px] font-bold tracking-tight text-foreground">
           {t("awardsPage.sections.fellowship")}
         </h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          {fellowships.map((honor) => (
-            <HonorCard key={honor.key} honor={honor} t={t} />
+        <div className="grid gap-6 md:grid-cols-3">
+          {fellowships.map((h) => (
+            <article key={h.key} className="flex flex-col gap-4 rounded-[18px] border border-border p-7">
+              <LogoTile src={h.logo} fallback={BookOpen} size="lg" />
+              <div>
+                <h3 className="text-[22px] font-bold tracking-tight text-foreground">
+                  {t(`awards.honors.${h.key}.title`)}
+                </h3>
+                <p className="text-sm font-semibold text-faint">
+                  <Organization honor={h} />  ·  {when(h)}
+                </p>
+              </div>
+              <p className="flex-1 text-[15px] leading-relaxed text-muted-foreground">
+                {t(`awards.honors.${h.key}.description`)}
+              </p>
+              <CertificateLink honor={h} t={t} />
+            </article>
           ))}
         </div>
       </section>
 
-      <section>
-        <h2 className="text-2xl font-semibold mb-6 text-foreground">
-          {t("awardsPage.sections.jury")}
-        </h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          {juries.map((honor) => (
-            <HonorCard key={honor.key} honor={honor} t={t} />
+      <section id="jury" className="flex flex-col gap-5 pt-16 md:pt-[72px]">
+        <h2 className="text-[28px] font-bold tracking-tight text-foreground">{t("awardsPage.sections.jury")}</h2>
+        <ul className="border-b border-border">
+          {juries.map((h) => (
+            <li key={h.key} className="flex gap-5 border-t border-border py-6">
+              <LogoTile src={h.logo} fallback={BookOpen} size="md" />
+              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <h3 className="text-lg font-semibold text-foreground">{t(`awards.honors.${h.key}.title`)}</h3>
+                  <span className="text-sm text-muted-foreground">
+                    <Organization honor={h} />
+                  </span>
+                  <span className="text-sm text-faint sm:ml-auto">{when(h)}</span>
+                </div>
+                <p className="text-[15px] leading-relaxed text-muted-foreground">
+                  {t(`awards.honors.${h.key}.description`)}
+                </p>
+                <CertificateLink honor={h} t={t} />
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
-    </div>
+    </Container>
   );
 }

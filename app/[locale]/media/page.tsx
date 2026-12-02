@@ -1,7 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Container from "@/components/Container";
+import PageHeader from "@/components/PageHeader";
 import { formatMonthYear } from "@/lib/date";
 import { mediaStories } from "@/lib/media";
 
@@ -9,48 +11,46 @@ export default function MediaPage() {
   const t = useTranslations();
 
   return (
-    <div className="container mx-auto px-4 py-16 max-w-4xl">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">
-          {t("mediaPage.title")}
-        </h1>
-        <p className="text-muted-foreground text-lg">
-          {t("mediaPage.description")}
-        </p>
-      </div>
+    <Container className="pb-24">
+      <PageHeader
+        kicker={t("mediaPage.kicker")}
+        title={t("mediaPage.title")}
+        description={t("mediaPage.description")}
+      />
 
-      <div className="space-y-8">
+      <div className="border-b border-border">
         {mediaStories.map((story) => (
           <article
             key={story.key}
-            className="bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow"
+            id={story.key}
+            className="flex flex-col gap-3 border-t border-border py-9 md:flex-row md:gap-16"
           >
-            <div className="text-sm text-primary font-medium mb-2">
+            <p className="shrink-0 text-[15px] font-semibold text-faint md:w-[200px]">
               {formatMonthYear(story.date, t)}
-            </div>
-            <h2 className="text-xl font-bold mb-4 text-foreground">
-              {t(`media.stories.${story.key}.title`)}
-            </h2>
-            <div className="text-sm text-muted-foreground mb-2">
-              {t("mediaPage.appearedIn")}
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {story.outlets.map((outlet) => (
-                <a
-                  key={outlet.url}
-                  href={outlet.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-sm px-3 py-1 rounded-full border border-border bg-secondary text-secondary-foreground hover:text-primary hover:border-primary transition-colors"
-                >
-                  {outlet.name}
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              ))}
+            </p>
+            <div className="flex flex-col gap-4">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground md:text-[26px]">
+                {t(`media.stories.${story.key}.title`)}
+              </h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm text-faint">{t("mediaPage.appearedIn")}</span>
+                {story.outlets.map((outlet) => (
+                  <a
+                    key={outlet.url}
+                    href={outlet.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-3 py-[7px] text-[13px] font-semibold text-foreground transition-colors hover:bg-border"
+                  >
+                    {outlet.name}
+                    <ArrowUpRight className="size-[13px] text-muted-foreground" aria-hidden />
+                  </a>
+                ))}
+              </div>
             </div>
           </article>
         ))}
       </div>
-    </div>
+    </Container>
   );
 }

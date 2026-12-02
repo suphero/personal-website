@@ -1,43 +1,37 @@
 "use client";
 
-import Link from "next/link";
-import { Github, Linkedin, Twitter } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Container from "@/components/Container";
+import { socialLinks } from "@/lib/links";
+
+const links = [
+  { name: "LinkedIn", href: socialLinks.linkedin },
+  { name: "GitHub", href: socialLinks.github },
+  { name: "X", href: socialLinks.x },
+];
 
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
   const t = useTranslations("footer");
-
-  const socialLinks = [
-    { name: "GitHub", href: "https://github.com/suphero", icon: Github },
-    { name: "LinkedIn", href: "https://www.linkedin.com/in/suphero", icon: Linkedin },
-    { name: "Twitter", href: "https://twitter.com/suphero", icon: Twitter },
-  ];
 
   return (
     <footer className="border-t border-border bg-background">
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="text-sm text-muted-foreground">
-            {t("copyright", { year: currentYear })}
-          </div>
-
-          <div className="flex gap-6">
-            {socialLinks.map((link) => (
-              <Link
-                key={link.name}
+      <Container className="flex flex-col items-center justify-between gap-4 py-7 text-sm text-muted-foreground sm:flex-row">
+        <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+        <ul className="flex gap-6">
+          {links.map((link) => (
+            <li key={link.name}>
+              <a
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label={link.name}
+                className="transition-colors hover:text-foreground"
               >
-                <link.icon className="w-5 h-5" />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
     </footer>
   );
 }

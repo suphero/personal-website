@@ -1,97 +1,104 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { Download } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Box, Download, GraduationCap } from "lucide-react";
+import Container from "@/components/Container";
+import LogoTile from "@/components/LogoTile";
+import PageHeader from "@/components/PageHeader";
 import { formatMonthYear } from "@/lib/date";
-
-const experienceKeys = [
-  { key: "ozan_lead", company: "Ozan Elektronik Para", companyUrl: "https://www.ozan.com", dateStart: "2024-02", current: true },
-  { key: "ozan_senior", company: "Ozan Elektronik Para", companyUrl: "https://www.ozan.com", dateStart: "2022-12", dateEnd: "2024-02" },
-  { key: "akbank_architect", company: "Akbank", companyUrl: "https://www.akbank.com", dateStart: "2022-10", dateEnd: "2022-12" },
-  { key: "akbank", company: "Akbank", companyUrl: "https://www.akbank.com", dateStart: "2020-11", dateEnd: "2022-10" },
-  { key: "dogus_senior", company: "Doğuş Technology", companyUrl: "https://www.d-teknoloji.com.tr", dateStart: "2019-02", dateEnd: "2020-10" },
-  { key: "dogus_specialist", company: "Doğuş Technology", companyUrl: "https://www.d-teknoloji.com.tr", dateStart: "2015-07", dateEnd: "2019-01" },
-  { key: "dogus_engineer", company: "Doğuş Technology", companyUrl: "https://www.d-teknoloji.com.tr", dateStart: "2013-07", dateEnd: "2015-06" },
-];
+import { companies, companyYears, education } from "@/lib/experience";
+import { cvUrl } from "@/lib/links";
 
 export default function ExperiencePage() {
   const t = useTranslations();
+  const locale = useLocale();
 
   return (
-    <div className="container mx-auto px-4 py-16 max-w-4xl">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold mb-4 text-foreground">{t("experiencePage.title")}</h1>
-        <p className="text-muted-foreground text-lg">
-          {t("experiencePage.description")}
-        </p>
-      </div>
+    <Container className="pb-24">
+      <PageHeader
+        kicker={t("experiencePage.kicker")}
+        title={t("experiencePage.title")}
+        description={t("experiencePage.description")}
+        action={
+          <a
+            href={cvUrl(locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-[9px] bg-foreground px-5 py-3 text-[15px] font-semibold text-background transition-opacity hover:opacity-90"
+          >
+            <Download className="size-4" aria-hidden />
+            {t("experiencePage.downloadCV")}
+          </a>
+        }
+      />
 
-      <div className="relative">
-        <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-border transform md:-translate-x-1/2" />
-
-        <div className="space-y-12">
-          {experienceKeys.map((exp, index) => (
-            <div
-              key={`${exp.company}-${exp.dateStart}`}
-              className={`relative flex flex-col md:flex-row gap-8 ${
-                index % 2 === 0 ? "md:flex-row-reverse" : ""
-              }`}
-            >
-              <div className="absolute left-0 md:left-1/2 w-4 h-4 bg-primary rounded-full transform md:-translate-x-1/2 -translate-y-1 border-2 border-background">
-                {exp.current && (
-                  <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
-                )}
-              </div>
-
-              <div className={`md:w-1/2 ${index % 2 === 0 ? "md:text-right" : ""}`}>
-                <div
-                  className={`ml-8 md:ml-0 bg-card border border-border rounded-lg p-6 hover:shadow-lg transition-shadow ${
-                    index % 2 === 0 ? "md:mr-8" : "md:ml-8"
-                  }`}
-                >
-                  <div className="text-sm text-primary font-medium mb-2">
-                    {formatMonthYear(exp.dateStart, t)} -{" "}
-                    {exp.current ? t("experiencePage.present") : formatMonthYear(exp.dateEnd!, t)}
-                    {exp.current && (
-                      <span className="ml-2 px-2 py-0.5 bg-primary/10 text-primary rounded text-xs border border-primary/20">
+      {companies.map((c) => {
+        const { start, end } = companyYears(c);
+        return (
+          <section
+            key={c.key}
+            id={c.key}
+            className="flex flex-col gap-6 border-t border-border py-10 md:flex-row md:gap-16"
+          >
+            <div className="flex shrink-0 flex-col gap-3.5 md:w-[360px]">
+              <LogoTile src={c.logo} fallback={Box} size="lg" />
+              <a
+                href={c.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit text-[22px] font-bold tracking-tight text-foreground hover:underline"
+              >
+                {c.name}
+              </a>
+              <p className="text-sm text-muted-foreground">
+                {t(`companies.${c.key}.sector`)}  ·  {start} – {end ?? t("experiencePage.present")}
+              </p>
+            </div>
+            <ol className="flex flex-1 flex-col gap-7">
+              {c.roles.map((r) => (
+                <li key={r.key} className="flex flex-col gap-1.5">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <h3 className="text-lg font-semibold text-foreground">{t(`experiences.${r.key}.title`)}</h3>
+                    {!r.dateEnd && (
+                      <span className="rounded-md bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary">
                         {t("experiencePage.current")}
                       </span>
                     )}
+                    <span className="text-sm text-faint sm:ml-auto">
+                      {formatMonthYear(r.dateStart, t)} –{" "}
+                      {r.dateEnd ? formatMonthYear(r.dateEnd, t) : t("experiencePage.present")}
+                    </span>
                   </div>
-                  <h3 className="text-xl font-bold mb-1 text-foreground">
-                    {t(`experiences.${exp.key}.title`)}
-                  </h3>
-                  <a
-                    href={exp.companyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-muted-foreground hover:text-primary font-medium mb-3 inline-block"
-                  >
-                    {exp.company} →
-                  </a>
-                  <p className="text-muted-foreground text-sm mt-2">
-                    {t(`experiences.${exp.key}.description`)}
-                  </p>
-                </div>
-              </div>
+                  <p className="leading-relaxed text-muted-foreground">{t(`experiences.${r.key}.description`)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        );
+      })}
 
-              <div className="hidden md:block md:w-1/2" />
-            </div>
-          ))}
+      <section id="education" className="flex flex-col gap-6 border-t border-border pt-10 md:flex-row md:gap-16">
+        <div className="flex shrink-0 flex-col gap-3.5 md:w-[360px]">
+          <LogoTile src={education.logo} fallback={GraduationCap} size="lg" />
+          <h2 className="text-[22px] font-bold tracking-tight text-foreground">{t("education.title")}</h2>
         </div>
-      </div>
-
-      <div className="mt-16 text-center">
-        <a
-          href="https://github.com/suphero/cv/releases/latest/download/HarunSokullu_en.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-6 py-3 bg-primary hover:bg-primary/90 text-primary-foreground rounded-lg font-medium transition-colors"
-        >
-          <Download className="w-5 h-5" />
-          {t("experiencePage.downloadCV")}
-        </a>
-      </div>
-    </div>
+        <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <h3 className="text-lg font-semibold text-foreground">{t("education.degree")}</h3>
+            <span className="text-sm text-faint sm:ml-auto">
+              {formatMonthYear(education.dateStart, t)} – {formatMonthYear(education.dateEnd, t)}
+            </span>
+          </div>
+          <a
+            href={education.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit text-muted-foreground hover:underline"
+          >
+            {t("education.school")} (İTÜ)
+          </a>
+        </div>
+      </section>
+    </Container>
   );
 }
