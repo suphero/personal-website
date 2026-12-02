@@ -3,6 +3,7 @@ export type Honor = {
   section: "fellowship" | "jury"; // hangi bölümde render edilecek
   organization: string; // kurum / organizatör (dile bağımsız marka adı)
   organizationUrl?: string;
+  logo?: string; // /public altındaki yol; yoksa genel bir simge gösterilir
   date: string; // "YYYY" (üyelik) veya "YYYY-MM" (etkinlik)
   current?: boolean; // süregelen üyelik → "– Devam Ediyor / Present"
 };
@@ -10,6 +11,7 @@ export type Honor = {
 export const honors: Honor[] = [
   {
     key: "raptors_fellow",
+    logo: "/logos/raptors.png",
     section: "fellowship",
     organization: "Hackathon Raptors",
     organizationUrl: "https://raptors.dev",
@@ -18,6 +20,7 @@ export const honors: Honor[] = [
   },
   {
     key: "scrs_fellow",
+    logo: "/logos/scrs.png",
     section: "fellowship",
     organization: "Soft Computing Research Society",
     organizationUrl: "https://scrs.in/scrs-fellow/1954",
@@ -26,6 +29,7 @@ export const honors: Honor[] = [
   },
   {
     key: "ieee_member",
+    logo: "/logos/ieee.jpg",
     section: "fellowship",
     organization: "IEEE",
     organizationUrl: "https://www.ieee.org",
@@ -34,6 +38,7 @@ export const honors: Honor[] = [
   },
   {
     key: "sudo_make_world",
+    logo: "/logos/sudomakeworld.png",
     section: "jury",
     organization: "sudo make world",
     organizationUrl: "https://sudomakeworld.com",
@@ -41,6 +46,7 @@ export const honors: Honor[] = [
   },
   {
     key: "garage_inference",
+    logo: "/logos/garageinference.png",
     section: "jury",
     organization: "Garage Inference",
     organizationUrl: "https://garageinference.com",
@@ -48,6 +54,7 @@ export const honors: Honor[] = [
   },
   {
     key: "cursor_alttab",
+    logo: "/logos/cursor.png",
     section: "jury",
     organization: "ALT+TAB & Cursor Istanbul",
     date: "2026-06",

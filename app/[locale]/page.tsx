@@ -1,7 +1,5 @@
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import FeaturedProjects from "@/components/FeaturedProjects";
-import Contact from "@/components/Contact";
+import HomeDoors from "@/components/HomeDoors";
 import { setRequestLocale } from "next-intl/server";
 
 type Props = {
@@ -15,9 +13,7 @@ export default async function Home({ params }: Props) {
   return (
     <>
       <Hero />
-      <About />
-      <FeaturedProjects />
-      <Contact />
+      <HomeDoors />
     </>
   );
 }

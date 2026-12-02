@@ -5,22 +5,24 @@
 
 /* CSS Variables for theming */
 :root {
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.546 0.245 262.881);
+  --card: #ffffff;
+  --card-foreground: #0f1115;
+  --primary: #1d4ed8;
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.9 0 0);
-  --ring: oklch(0.546 0.245 262.881);
+  --secondary: #f6f7f9;
+  --secondary-foreground: #0f1115;
+  --muted: #f6f7f9;
+  --muted-foreground: #5b616b;
+  --accent: #f6f7f9;
+  --accent-foreground: #0f1115;
+  --border: #e7e8eb;
+  --input: #e7e8eb;
+  --ring: #1d4ed8;
   --radius: 0.5rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --faint: #8a9099;
+  --primary-soft: #eef2fd;
+  --background: #ffffff;
+  --foreground: #0f1115;
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -58,6 +60,8 @@
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.93 0 0);
   --destructive: oklch(0.704 0.191 22.216);
+  --faint: #8a9099;
+  --primary-soft: #1b2440;
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -81,6 +85,8 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-faint: var(--faint);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
